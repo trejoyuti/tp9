@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Alta de Producto - Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="productos-listado.html"><span class="mark" aria-hidden="true"></span><strong>Inventario</strong></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="productos-listado.html">Listado</a>
+        <a href="productos-alta.html">Alta</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title">Alta de Producto</h1>
+      <section class="form-card" aria-labelledby="alta-title">
+        <form method="post" action="#" novalidate>
+          <p class="note">Todos los campos con * son obligatorios.</p>
+
+          <div class="field">
+            <label for="sku">SKU / Código alfanumérico *</label>
+            <input id="sku" name="sku" type="text" required pattern="^[A-Za-z0-9\-]{3,12}$" placeholder="EJ: ABC-001">
+            <small class="note">Solo letras, números y guiones. 3-12 caracteres.</small>
+          </div>
+
+          <div class="field">
+            <label for="nombre">Nombre del producto *</label>
+            <input id="nombre" name="nombre" type="text" required minlength="2" maxlength="100" placeholder="Nombre del producto">
+          </div>
+
+          <div class="field">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" name="categoria" required>
+              <option value="">-- Seleccione --</option>
+              <option>Accesorios</option>
+              <option>Componentes</option>
+              <option>Periféricos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="proveedor">Proveedor *</label>
+            <select id="proveedor" name="proveedor" required>
+              <option value="">-- Seleccione --</option>
+              <option>Proveedor A</option>
+              <option>Proveedor B</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Stock y precio</legend>
+            <div class="field">
+              <label for="precio">Precio unitario (ARS) *</label>
+              <input id="precio" name="precio" type="number" min="0" step="0.01" required placeholder="0.00">
+            </div>
+
+            <div class="field">
+              <label for="stock_actual">Stock actual *</label>
+              <input id="stock_actual" name="stock_actual" type="number" min="0" step="1" required value="0">
+            </div>
+
+            <div class="field">
+              <label for="stock_min">Stock mínimo *</label>
+              <input id="stock_min" name="stock_min" type="number" min="0" step="1" required value="0">
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label>Estado *</label>
+            <label><input type="radio" name="estado" value="activo" checked> Activo</label>
+            <label style="margin-left:0.6rem;"><input type="radio" name="estado" value="inactivo"> Inactivo</label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Guardar producto</button>
+            <button class="btn btn-outline" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer style="margin-top:1rem;">
+      <small class="note">Prueba del maletero: el formulario debe incluir todos los campos necesarios antes de enviar.</small>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Editar Producto - Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="productos-listado.html"><span class="mark" aria-hidden="true"></span><strong>Inventario</strong></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="productos-listado.html">Listado</a>
+        <a href="productos-alta.html">Alta</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title">Editar producto</h1>
+      <section class="form-card">
+        <form method="post" action="#" novalidate>
+          <p class="note">En este formulario se muestra un <strong>ID interno readonly</strong> (se envía) y un campo <strong>bloqueado/disabled</strong> (no se envía) como ejemplo.</p>
+
+          <div class="field">
+            <label for="id_interno">ID interno (readonly) — se envía *</label>
+            <input id="id_interno" name="id_interno" type="text" value="12345" readonly>
+            <small class="note">readonly permite ver y enviar el valor al servidor.</small>
+          </div>
+
+          <div class="field">
+            <label for="sku_e">SKU (editable) *</label>
+            <input id="sku_e" name="sku" type="text" required pattern="^[A-Za-z0-9\-]{3,12}$" value="ABC-001">
+          </div>
+
+          <div class="field">
+            <label for="nombre_e">Nombre *</label>
+            <input id="nombre_e" name="nombre" type="text" required value="Producto ejemplo">
+          </div>
+
+          <div class="field">
+            <label for="categoria_e">Categoría *</label>
+            <select id="categoria_e" name="categoria" required>
+              <option>Accesorios</option>
+              <option selected>Componentes</option>
+              <option>Periféricos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="proveedor_e">Proveedor (este campo está deshabilitado — no se envía)</label>
+            <select id="proveedor_e" name="proveedor" disabled>
+              <option>Proveedor A</option>
+              <option selected>Proveedor B</option>
+            </select>
+            <small class="note">disabled evita edición y no se envía al servidor.</small>
+          </div>
+
+          <fieldset>
+            <legend>Stock y precio</legend>
+            <div class="field">
+              <label for="precio_e">Precio unitario (ARS) *</label>
+              <input id="precio_e" name="precio" type="number" min="0" step="0.01" required value="1250.00">
+            </div>
+
+            <div class="field">
+              <label for="stock_actual_e">Stock actual *</label>
+              <input id="stock_actual_e" name="stock_actual" type="number" min="0" required value="10">
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Guardar cambios</button>
+            <button class="btn btn-outline" type="reset">Restablecer</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer style="margin-top:1rem;">
+      <small class="note">Documenta en el README por qué usaste readonly vs disabled.</small>
+    </footer>
+  </div>
+</body>
+</html>

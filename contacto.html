@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contacto / Soporte - Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="productos-listado.html"><span class="mark" aria-hidden="true"></span><strong>Inventario</strong></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="productos-listado.html">Listado</a>
+        <a href="productos-alta.html">Alta</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title">Contacto / Soporte</h1>
+
+      <section class="form-card">
+        <form method="post" action="#" novalidate>
+          <div class="field">
+            <label for="nombre_contacto">Nombre *</label>
+            <input id="nombre_contacto" name="nombre_contacto" type="text" required minlength="2">
+          </div>
+
+          <div class="field">
+            <label for="email_contacto">Email *</label>
+            <input id="email_contacto" name="email_contacto" type="email" required placeholder="ejemplo@dominio.com">
+          </div>
+
+          <div class="field">
+            <label for="asunto">Asunto *</label>
+            <select id="asunto" name="asunto" required>
+              <option value="">-- Seleccione --</option>
+              <option>Consulta técnica</option>
+              <option>Sugerencia</option>
+              <option>Error de stock</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" rows="6" required minlength="10" placeholder="Describe tu consulta o problema..."></textarea>
+            <small class="note">Mínimo 10 caracteres.</small>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Enviar</button>
+            <button class="btn btn-outline" type="reset">Limpiar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer style="margin-top:1rem;">
+      <small class="note">Recibirás respuesta al email que indiques.</small>
+    </footer>
+  </div>
+</body>
+</html>

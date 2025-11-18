@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Listado de Productos - Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="#"><span class="mark" aria-hidden="true"></span><strong>Inventario</strong></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="productos-listado.html">Listado</a>
+        <a href="productos-alta.html">Alta</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title">Listado de productos</h1>
+
+      <section class="form-card" aria-labelledby="filtros-title">
+        <h2 id="filtros-title" style="font-size:1rem;margin-bottom:0.6rem;">Filtros</h2>
+        <form method="get" action="#" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:end;">
+          <div style="flex:1; min-width:160px;">
+            <label for="q">Buscar (nombre / SKU)</label>
+            <input id="q" name="q" type="text" placeholder="Escribe nombre o SKU">
+          </div>
+
+          <div style="min-width:160px;">
+            <label for="cat_filter">Categoría</label>
+            <select id="cat_filter" name="categoria">
+              <option value="">Todas</option>
+              <option>Accesorios</option>
+              <option>Componentes</option>
+            </select>
+          </div>
+
+          <div style="min-width:140px;">
+            <label for="estado_filter">Estado</label>
+            <select id="estado_filter" name="estado">
+              <option value="">Todos</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+
+          <div>
+            <button class="btn btn-primary" type="submit">Aplicar</button>
+            <a class="btn btn-outline" href="productos-listado.html">Limpiar</a>
+          </div>
+        </form>
+      </section>
+
+      <section style="margin-top:1rem;">
+        <h2 style="font-size:1.1rem;margin-bottom:0.5rem;">Resultados</h2>
+
+        <table class="table" aria-describedby="tabla-productos">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Stock</th>
+              <th>Stock mín.</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Ejemplo estático -->
+            <tr>
+              <td>ABC-001</td>
+              <td>Fuente ATX 500W</td>
+              <td>Componentes</td>
+              <td>12</td>
+              <td>2</td>
+              <td>1250.00</td>
+              <td><span class="badge">Activo</span></td>
+              <td><a href="productos-editar.html">Editar</a></td>
+            </tr>
+
+            <tr>
+              <td>ACC-12</td>
+              <td>Mouse USB</td>
+              <td>Periféricos</td>
+              <td>5</td>
+              <td>3</td>
+              <td>1500.00</td>
+              <td><span class="badge" style="background:#fff7ed;color:#b45309;">Inactivo</span></td>
+              <td><a href="productos-editar.html">Editar</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer style="margin-top:1rem;">
+      <small class="note">Acciones: En una app con backend, "Editar" abriría la pantalla con los datos del producto.</small>
+    </footer>
+  </div>
+</body>
+</html>
